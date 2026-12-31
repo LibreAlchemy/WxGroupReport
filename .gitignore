@@ -1,48 +1,5 @@
-# Chat Data
-group/
-data/
-output/
-
-# Sensitive & Privacy Files
+/archives/
+/output/
 .env
-.env.local
-.env.*.local
-*.pem
-*.key
-*.crt
-config.local.*
-credentials.*
+.env.*
 .DS_Store
-
-# Database Files
-*.db
-*.sqlite
-*.sqlite3
-*.mdb
-*.accdb
-.kiro/
-
-# Python
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-*.egg-info/
-
-# Virtual Environments
-.venv/
-venv/
-env/
-
-# UV
-uv.lock
-pyproject.toml
-.python-version
-
-# Logs
-*.log
-
-.tmp

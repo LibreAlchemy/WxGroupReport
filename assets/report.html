@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{{title_main}}</title>
+    <title>麦田精选 · 第 {{issue}} 期</title>
     <style>
       :root {
         --bg: #f1f3f7;
@@ -328,95 +328,74 @@
         letter-spacing: 1px;
         color: #a0a0a0;
       }
+
+      .item-inline .title-inline { white-space: normal; overflow-wrap: anywhere; line-height: 1.45; }
+      .item-inline { align-items: flex-start; }
+      .item-link a:focus-visible { outline: 2px solid #92552e; }
+      .item-link { color: #a85b37; }
+      .insight-item { overflow-wrap: anywhere; }
+      @media print { .item, .insight-item, .rank-row { break-inside: avoid; } }
     </style>
   </head>
   <body>
     <main class="page">
       <header class="header">
-        <p class="issue">{{issue}}</p>
-        <h1 class="title">{{title_main}}</h1>
+        <p class="issue">第 {{issue}} 期</p>
+        <h1 class="title">麦田精选</h1>
         <p class="period">{{period}}</p>
       </header>
 
       <section class="stats">
         <article class="stat">
           <p class="stat-label">总成员</p>
-          <p class="stat-value">{{total_members}}</p>
+          <p class="stat-value">{{members}}</p>
         </article>
         <article class="stat">
           <p class="stat-label">精彩内容</p>
-          <p class="stat-value">{{highlights_count}}</p>
+          <p class="stat-value">{{items}}</p>
         </article>
       </section>
 
       <section class="card">
         <h2 class="card-title">本期排行</h2>
         <div class="rank-table">
-          {{#rankings}}
-          <div class="rank-row" style="--rank-width: {{bar_width}}%; --rank-fill: {{bar_color}};">
-            <div class="rank-track">
-              <div class="rank-progress"></div>
-            </div>
-            <div class="rank-content">
-              <span class="rank-medal">{{rank_badge}}</span>
-              <span class="rank-name">{{name}}</span>
-              <span class="rank-score">{{score}}</span>
-            </div>
+          <!-- 每个上榜成员复制一行 -->
+          <div class="rank-row" style="--rank-width: {{width}}%; --rank-fill: {{color}};">
+            <div class="rank-track"><div class="rank-progress"></div></div>
+            <div class="rank-content"><span class="rank-medal">{{rank}}</span><span class="rank-name">{{nickname}}</span><span class="rank-score">{{score}}</span></div>
           </div>
-          {{/rankings}}
         </div>
       </section>
-
       <section class="card">
         <h2 class="card-title">本期看点</h2>
-
         <div class="topic-head"><span class="topic-bar" style="background:#f97316"></span><h3 class="topic-title">新闻热点</h3></div>
         <div class="group">
-          {{#news_items}}
           <div class="item">
-            <div class="item-inline"><span class="title-inline">{{title}}</span><span class="author-inline">@{{author}}</span></div>
-            <div class="item-link"><a href="{{url}}" target="_blank" rel="noopener noreferrer">{{url}}</a></div>
+            <div class="item-inline"><span class="title-inline">{{title}}</span><span class="author-inline" title="分享者">@{{sender}}</span></div>
+            <div class="item-link"><a href="{{url}}" aria-label="{{linkTitle}}" target="_blank" rel="noopener noreferrer">{{displayUrl}}</a></div>
           </div>
-          {{/news_items}}
         </div>
-
         <div class="topic-head"><span class="topic-bar" style="background:#f59e0b"></span><h3 class="topic-title">精选分享</h3></div>
         <div class="group">
-          {{#articles}}
           <div class="item">
-            <div class="item-inline"><span class="title-inline">{{title}}</span><span class="author-inline">@{{author}}</span></div>
+            <div class="item-inline"><span class="title-inline">{{title}}</span><span class="author-inline" title="分享者">@{{sender}}</span></div>
+            <div class="item-link"><a href="{{url}}" aria-label="{{linkTitle}}" target="_blank" rel="noopener noreferrer">{{displayUrl}}</a></div>
           </div>
-          {{/articles}}
-          {{#shares}}
-          <div class="item">
-            <div class="item-inline"><span class="title-inline">{{title}}</span><span class="author-inline">@{{author}}</span></div>
-            <div class="item-link"><a href="{{url}}" target="_blank" rel="noopener noreferrer">{{url}}</a></div>
-          </div>
-          {{/shares}}
         </div>
-
         <div class="topic-head"><span class="topic-bar" style="background:#10b981"></span><h3 class="topic-title">开源项目</h3></div>
         <div class="group">
-          {{#github_projects}}
           <div class="item">
-            <div class="item-inline"><span class="title-inline">{{title}}</span><span class="author-inline">@{{author}}</span></div>
-            <div class="item-link"><a href="{{url}}" target="_blank" rel="noopener noreferrer">{{url}}</a></div>
+            <div class="item-inline"><span class="title-inline">{{title}}</span><span class="author-inline" title="分享者">@{{sender}}</span></div>
+            <div class="item-link"><a href="{{url}}" aria-label="{{linkTitle}}" target="_blank" rel="noopener noreferrer">{{displayUrl}}</a></div>
           </div>
-          {{/github_projects}}
         </div>
-
         <div class="topic-head"><span class="topic-bar" style="background:#ef4444"></span><h3 class="topic-title">原创心得</h3></div>
         <div class="insight-list">
-          {{#insights}}
-          <div class="insight-item">
-            <div class="item-title">{{title}}</div>
-            <div class="item-author">@{{author}}</div>
-          </div>
-          {{/insights}}
+          <div class="insight-item"><div class="item-title">{{quote}}</div><div class="item-author">@{{author}}</div></div>
         </div>
       </section>
 
-      <footer class="footer">Copyright © 2026 麦田项目组</footer>
+      <footer class="footer">Copyright © {{year}} 麦田项目组</footer>
     </main>
   </body>
 </html>
